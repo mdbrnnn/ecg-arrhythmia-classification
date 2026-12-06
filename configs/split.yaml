@@ -1,0 +1,105 @@
+input:
+  processed_dir: data/processed
+  beats_file: beats.npy
+  labels_file: labels.npy
+  record_ids_file: record_ids.npy
+  patient_ids_file: patient_ids.npy
+
+output:
+  split_dir: data/splits
+  report_dir: outputs/phase_05_split
+
+split:
+  # Recommended for the main leakage-free MIT-BIH experiment:
+  #   patient_grouped
+  #
+  # Literature-comparison alternative using the conventional De Chazal
+  # record lists:
+  #   de_chazal
+  #
+  # Warning: records 201 and 202 belong to the same subject but the
+  # conventional DS1/DS2 lists place them on opposite sides.
+  strategy: patient_grouped
+
+  random_seed: 42
+  validation_fraction_of_development: 0.20
+  test_fraction_for_patient_grouped: 0.20
+  search_iterations: 5000
+
+  # Official commonly used DS1/DS2 inter-patient record partition.
+  # Paced records 102, 104, 107, and 217 are intentionally excluded from the
+  # primary AAMI experiment.
+  ds1_records:
+    - "101"
+    - "106"
+    - "108"
+    - "109"
+    - "112"
+    - "114"
+    - "115"
+    - "116"
+    - "118"
+    - "119"
+    - "122"
+    - "124"
+    - "201"
+    - "203"
+    - "205"
+    - "207"
+    - "208"
+    - "209"
+    - "215"
+    - "220"
+    - "223"
+    - "230"
+
+  ds2_records:
+    - "100"
+    - "103"
+    - "105"
+    - "111"
+    - "113"
+    - "117"
+    - "121"
+    - "123"
+    - "200"
+    - "202"
+    - "210"
+    - "212"
+    - "213"
+    - "214"
+    - "219"
+    - "221"
+    - "222"
+    - "228"
+    - "231"
+    - "232"
+    - "233"
+    - "234"
+
+  excluded_records:
+    - "102"
+    - "104"
+    - "107"
+    - "217"
+
+  known_same_patient_record_groups:
+    - ["201", "202"]
+
+labels:
+  # Used when labels.npy contains integers 0..4.
+  integer_class_names:
+    "0": N
+    "1": S
+    "2": V
+    "3": F
+    "4": Q
+
+quality_checks:
+  expected_beat_length: 256
+  expected_record_count: 48
+  require_finite_beats: true
+  require_all_classes_in_train: true
+  require_all_classes_in_validation: false
+  require_all_classes_in_test: false
+  maximum_absolute_value_warning: 20.0

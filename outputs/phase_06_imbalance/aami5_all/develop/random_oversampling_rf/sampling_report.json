@@ -1,0 +1,29 @@
+{
+  "method": "random_oversampling_rf",
+  "class_counts_before": {
+    "F": 765,
+    "N": 59166,
+    "Q": 4176,
+    "S": 1828,
+    "V": 4553
+  },
+  "sampler": {
+    "name": "RandomOverSampler",
+    "targets": {
+      "F": 7100,
+      "Q": 14792,
+      "S": 15000,
+      "V": 15000
+    }
+  },
+  "class_weights": null,
+  "class_counts_after": {
+    "F": 7100,
+    "N": 59166,
+    "Q": 14792,
+    "S": 15000,
+    "V": 15000
+  },
+  "rows_before": 70488,
+  "rows_after": 111058
+}

@@ -1,0 +1,10 @@
+{
+  "best_strategy": "focal_loss",
+  "best_epoch": 6,
+  "selection_metric": "macro_f1",
+  "selection_value": 0.4925749997445391,
+  "reason": "no strategy passed every guardrail; best validation Macro F1",
+  "guardrails_passed": false,
+  "test_was_used_for_selection": false,
+  "experiment": "aami4_nonpaced"
+}

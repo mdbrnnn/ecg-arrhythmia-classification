@@ -1,0 +1,8 @@
+{
+  "experiment": "aami4_nonpaced",
+  "selection_set": "validation",
+  "selection_metric": "macro_f1",
+  "best_model": "random_forest",
+  "best_value": 0.4572817855342338,
+  "test_was_evaluated": false
+}

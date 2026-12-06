@@ -1,0 +1,10 @@
+{
+  "best_strategy": "ecg_augmentation",
+  "best_epoch": 2,
+  "selection_metric": "macro_f1",
+  "selection_value": 0.5566200351351809,
+  "reason": "no strategy passed every guardrail; best validation Macro F1",
+  "guardrails_passed": false,
+  "test_was_used_for_selection": false,
+  "experiment": "aami5_all"
+}

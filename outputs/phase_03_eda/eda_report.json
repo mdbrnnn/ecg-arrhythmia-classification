@@ -1,0 +1,20 @@
+{
+  "record_count": 48,
+  "total_annotations": 112647,
+  "aami_counts": {
+    "F": 803,
+    "N": 90631,
+    "Q": 8043,
+    "S": 2781,
+    "V": 7236
+  },
+  "rr_interval_statistics": {
+    "count": 109405,
+    "mean_seconds": 0.789166806310904,
+    "std_seconds": 0.21495198238552204,
+    "median_seconds": 0.7638888888888888,
+    "min_seconds": 0.25,
+    "max_seconds": 3.0
+  },
+  "important_note": "AAMI mapping is provisional for exploration. Final label inclusion/exclusion and inter-patient split must be fixed before model training."
+}

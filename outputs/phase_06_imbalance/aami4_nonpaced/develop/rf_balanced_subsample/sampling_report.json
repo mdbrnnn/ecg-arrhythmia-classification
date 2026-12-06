@@ -1,0 +1,11 @@
+{
+  "method": "rf_balanced_subsample",
+  "class_counts_before": {
+    "F": 754,
+    "N": 58044,
+    "S": 1772,
+    "V": 4549
+  },
+  "sampler": null,
+  "class_weights": null
+}

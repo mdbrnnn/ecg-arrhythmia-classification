@@ -1,0 +1,53 @@
+input:
+  processed_dir: data/processed
+
+experiments:
+  aami4_nonpaced:
+    classes: [N, S, V, F]
+    excluded_records: ["102", "104", "107", "217"]
+    excluded_labels: [Q]
+
+  aami5_all:
+    classes: [N, S, V, F, Q]
+    excluded_records: []
+    excluded_labels: []
+
+split:
+  output_root: data/splits
+  train_fraction: 0.65
+  validation_fraction: 0.15
+  test_fraction: 0.20
+  random_seed: 42
+  search_iterations: 30000
+  known_same_patient_record_groups:
+    - ["201", "202"]
+  minimum_samples_per_class:
+    train: 20
+    validation: 10
+    test: 10
+
+training:
+  experiment: aami4_nonpaced
+  output_root: outputs/phase_06_baselines
+  random_seed: 42
+  selection_metric: macro_f1
+  models:
+    - dummy
+    - logistic_regression
+    - linear_svm
+    - random_forest
+
+  logistic_regression:
+    C: 1.0
+    max_iter: 1500
+
+  linear_svm:
+    C: 1.0
+    max_iter: 10000
+
+  random_forest:
+    n_estimators: 400
+    min_samples_leaf: 2
+    max_features: sqrt
+    n_jobs: -1
+

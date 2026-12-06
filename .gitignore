@@ -1,0 +1,43 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Datasets and generated data
+/data/raw/
+/data/processed/
+/data/sequences/
+/data/splits/
+
+# Trained models and checkpoints
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.pkl
+
+# Individual predictions
+/outputs/**/*predictions.csv
+
+# Temporary files
+*.log
+*.tmp
+project_structure.txt
+
+# Credentials
+.env
+.env.*
+
+# Operating system files
+Thumbs.db
+.DS_StoreS

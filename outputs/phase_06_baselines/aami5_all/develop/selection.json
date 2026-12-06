@@ -1,0 +1,8 @@
+{
+  "experiment": "aami5_all",
+  "selection_set": "validation",
+  "selection_metric": "macro_f1",
+  "best_model": "random_forest",
+  "best_value": 0.2692401707256816,
+  "test_was_evaluated": false
+}

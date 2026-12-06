@@ -1,0 +1,13 @@
+{
+  "overall": {
+    "accuracy": 0.8803006148941016,
+    "balanced_accuracy": 0.4023962407963209,
+    "macro_f1": 0.42563952719407344,
+    "weighted_f1": 0.8430473358957844,
+    "macro_pr_auc_ovr": 0.5928937479312963,
+    "macro_roc_auc_ovr": 0.8831931234722423
+  },
+  "test_evaluated_once": true,
+  "strategy_selected_on_validation": "ecg_augmentation",
+  "training_epochs_selected_on_validation": 2
+}

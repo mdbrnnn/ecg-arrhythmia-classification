@@ -1,0 +1,12 @@
+{
+  "selected_strategy": "mild_focal",
+  "selected_best_epoch": 1,
+  "validation_macro_f1": 0.49560541482141585,
+  "validation_balanced_accuracy": 0.48761080247723776,
+  "validation_accuracy": 0.9298840088622442,
+  "validation_stability_score": 0.5596590093691168,
+  "guardrails_passed": true,
+  "reason": "highest validation Macro-F1 among candidates passing stability guardrails",
+  "selection_used_test": false,
+  "note": "Phase 9.1 was motivated after reviewing the earlier Phase-9 test result; treat the final test result as a post-hoc stabilization result rather than a pristine untouched-test estimate."
+}

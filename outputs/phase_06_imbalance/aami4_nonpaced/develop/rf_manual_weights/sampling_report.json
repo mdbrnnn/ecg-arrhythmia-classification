@@ -1,0 +1,16 @@
+{
+  "method": "rf_manual_weights",
+  "class_counts_before": {
+    "F": 754,
+    "N": 58044,
+    "S": 1772,
+    "V": 4549
+  },
+  "sampler": null,
+  "class_weights": {
+    "F": 8.773906334167393,
+    "N": 1.0,
+    "S": 5.723303912509239,
+    "V": 3.572076064786157
+  }
+}

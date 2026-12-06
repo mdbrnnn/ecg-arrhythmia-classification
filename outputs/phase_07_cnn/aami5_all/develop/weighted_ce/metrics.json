@@ -1,0 +1,20 @@
+{
+  "overall": {
+    "accuracy": 0.8608889934148636,
+    "balanced_accuracy": 0.5579560827295758,
+    "macro_f1": 0.5023986894350145,
+    "weighted_f1": 0.8762069123703233,
+    "macro_pr_auc_ovr": 0.524432698414907,
+    "macro_roc_auc_ovr": 0.7767780375496182,
+    "runtime_seconds": 57.532940599999996,
+    "best_epoch": 3
+  },
+  "guardrails": {
+    "checks": {
+      "recall_S": false,
+      "recall_F": false,
+      "f1_V": false
+    },
+    "all_passed": false
+  }
+}

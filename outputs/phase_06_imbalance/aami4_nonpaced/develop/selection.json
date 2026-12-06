@@ -1,0 +1,10 @@
+{
+  "best_method": "smote_rf",
+  "selection_metric": "macro_f1",
+  "selection_value": 0.469676915069085,
+  "reason": "no method passed all guardrails; highest Macro F1 selected",
+  "guardrails_passed": false,
+  "test_was_used_for_selection": false,
+  "experiment": "aami4_nonpaced",
+  "selection_set": "validation"
+}

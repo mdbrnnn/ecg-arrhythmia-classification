@@ -1,0 +1,10 @@
+{
+  "best_method": "balanced_random_forest",
+  "selection_metric": "macro_f1",
+  "selection_value": 0.278296847201449,
+  "reason": "no method passed all guardrails; highest Macro F1 selected",
+  "guardrails_passed": false,
+  "test_was_used_for_selection": false,
+  "experiment": "aami5_all",
+  "selection_set": "validation"
+}

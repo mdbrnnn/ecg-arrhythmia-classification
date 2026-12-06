@@ -1,0 +1,27 @@
+{
+  "overall": {
+    "accuracy": 0.9365958555975499,
+    "balanced_accuracy": 0.49803131940590795,
+    "macro_f1": 0.4893755358996393,
+    "weighted_f1": 0.9372321556864671,
+    "macro_precision": 0.48147138091789804,
+    "macro_recall": 0.49803131940590795,
+    "macro_pr_auc_ovr": 0.5010134261709598,
+    "macro_roc_auc_ovr": 0.7669443815848929,
+    "best_epoch": 15,
+    "runtime_seconds": 81.55545939999999,
+    "stability_score": 0.5582649034080324
+  },
+  "guardrails": {
+    "checks": {
+      "accuracy": true,
+      "balanced_accuracy": true,
+      "V_precision": true,
+      "V_recall": true,
+      "S_precision": true
+    },
+    "all_passed": true
+  },
+  "strategy": "standard_ce",
+  "test_used": false
+}

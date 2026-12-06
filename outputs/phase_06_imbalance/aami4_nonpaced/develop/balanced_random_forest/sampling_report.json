@@ -1,0 +1,11 @@
+{
+  "method": "balanced_random_forest",
+  "class_counts_before": {
+    "F": 754,
+    "N": 58044,
+    "S": 1772,
+    "V": 4549
+  },
+  "sampler": "internal balanced bootstrap per tree",
+  "class_weights": null
+}

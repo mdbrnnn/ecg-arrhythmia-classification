@@ -1,0 +1,52 @@
+input:
+  processed_dir: data/processed
+  split_root: data/splits
+
+output:
+  root: outputs/phase_06_imbalance
+
+training:
+  experiment: aami4_nonpaced
+  random_seed: 42
+  selection_metric: macro_f1
+
+  methods:
+    - rf_balanced_subsample
+    - rf_manual_weights
+    - balanced_random_forest
+    - random_oversampling_rf
+    - smote_rf
+
+  random_forest:
+    n_estimators: 500
+    min_samples_leaf: 2
+    max_features: sqrt
+    n_jobs: -1
+
+  manual_weights:
+    # Weight = sqrt(maximum class count / class count), then clipped.
+    power: 0.5
+    minimum: 1.0
+    maximum: 12.0
+
+  oversampling:
+    # Minority targets are fractions of the majority class. Existing classes
+    # are never reduced, and synthetic/duplicated counts are capped.
+    target_fraction:
+      S: 0.30
+      V: 0.40
+      F: 0.12
+      Q: 0.25
+    maximum_target_per_class: 15000
+
+  smote:
+    maximum_k_neighbors: 5
+
+selection:
+  # Macro F1 remains the primary ranking criterion. These are reported as
+  # clinical/operational guardrails, not silently used on Test.
+  recall_guardrails:
+    S: 0.40
+    F: 0.30
+  minimum_v_f1: 0.70
+

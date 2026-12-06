@@ -1,0 +1,67 @@
+# Phase 9.1 — Final Stabilization
+# Goal: keep the Phase-7 CNN architecture, remove weighted sampling, and
+# compare three light-weight imbalance strategies using validation only.
+
+project:
+  experiment: aami4_nonpaced
+
+input:
+  processed_dir: data/processed
+  split_root: data/splits
+
+output:
+  root: outputs/phase_09_1_stabilization
+
+training:
+  random_seed: 42
+  epochs: 40
+  batch_size: 256
+  num_workers: 0
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 8
+  scheduler_patience: 3
+  scheduler_factor: 0.5
+  minimum_learning_rate: 0.000001
+  device: auto
+  amp: true
+  selection_metric: macro_f1
+
+# No WeightedRandomSampler is used in Phase 9.1.
+strategies:
+  - standard_ce
+  - weighted_ce_sqrt
+  - mild_focal
+
+imbalance:
+  # Weighted CE: sqrt inverse-frequency weighting.
+  weighted_ce_power: 0.50
+  weighted_ce_maximum: 6.0
+
+  # Mild focal loss: intentionally gentler than Phase 7/8.
+  focal_gamma: 1.0
+  focal_alpha_power: 0.35
+  focal_alpha_maximum: 4.0
+
+model:
+  # Same Phase-7 CNN architecture.
+  channels: [32, 64, 128]
+  kernel_sizes: [7, 5, 3]
+  dropout: 0.35
+
+selection:
+  # Guardrails are checked on VALIDATION only.
+  minimum_accuracy: 0.85
+  minimum_balanced_accuracy: 0.45
+  minimum_v_precision: 0.70
+  minimum_v_recall: 0.70
+  minimum_s_precision: 0.04
+
+  # If several candidates pass the guardrails, highest validation Macro-F1 wins.
+  # If none pass, the highest stability_score wins.
+  stability_weights:
+    macro_f1: 0.45
+    balanced_accuracy: 0.20
+    accuracy: 0.15
+    macro_precision: 0.10
+    macro_recall: 0.10

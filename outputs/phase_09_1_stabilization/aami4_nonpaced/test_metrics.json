@@ -1,0 +1,17 @@
+{
+  "overall": {
+    "accuracy": 0.9433532874882501,
+    "balanced_accuracy": 0.4383136762565259,
+    "macro_f1": 0.47496878797089115,
+    "weighted_f1": 0.9329621620598975,
+    "macro_precision": 0.5774843879300531,
+    "macro_recall": 0.4383136762565259,
+    "macro_pr_auc_ovr": 0.5152518901673784,
+    "macro_roc_auc_ovr": 0.7838047257639102
+  },
+  "selected_strategy": "mild_focal",
+  "selected_checkpoint_epoch": 1,
+  "test_evaluated_in_phase09_1": true,
+  "selection_used_test": false,
+  "methodological_note": "The earlier Phase-9 test result had already been inspected before Phase 9.1 was designed. This is therefore a post-hoc stabilization evaluation, not a pristine untouched-test estimate."
+}

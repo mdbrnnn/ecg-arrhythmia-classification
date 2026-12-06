@@ -1,0 +1,20 @@
+project:
+  name: mit_bih_arrhythmia
+  random_seed: 42
+
+paths:
+  raw_dir: data/raw/mitdb
+  reports_dir: outputs/phase_03_eda
+
+dataset:
+  physionet_name: mitdb
+  expected_sampling_rate: 360
+  expected_record_count: 48
+  annotation_extension: atr
+  preferred_lead: MLII
+
+eda:
+  preview_record: "100"
+  preview_start_seconds: 0
+  preview_duration_seconds: 10
+

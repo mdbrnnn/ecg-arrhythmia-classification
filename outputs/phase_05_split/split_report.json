@@ -1,0 +1,265 @@
+{
+  "strategy": "patient_grouped",
+  "random_seed": 42,
+  "class_names": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "raw_label_to_class_name": {
+    "F": "F",
+    "N": "N",
+    "Q": "Q",
+    "S": "S",
+    "V": "V"
+  },
+  "phase_4_audit": {
+    "array_lengths": {
+      "beats": 109451,
+      "labels": 109451,
+      "record_ids": 109451,
+      "patient_ids": 109451
+    },
+    "beats_shape": [
+      109451,
+      256
+    ],
+    "beats_dtype": "float32",
+    "labels_dtype": "<U1",
+    "finite_beats": true,
+    "global_beat_mean": -4.6895019774874856e-11,
+    "global_beat_std": 1.000000000017986,
+    "maximum_absolute_beat_value": 7.249844551086426,
+    "unique_record_count": 48,
+    "unique_patient_count": 47,
+    "class_counts": {
+      "N": 90593,
+      "S": 2781,
+      "V": 7235,
+      "Q": 8040,
+      "F": 802
+    },
+    "warnings": []
+  },
+  "partition_summary": {
+    "train": {
+      "partition": "train",
+      "beat_count": 64517,
+      "record_count": 28,
+      "patient_count": 28,
+      "records": [
+        "100",
+        "101",
+        "108",
+        "109",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "118",
+        "119",
+        "121",
+        "122",
+        "124",
+        "200",
+        "205",
+        "208",
+        "210",
+        "212",
+        "213",
+        "215",
+        "219",
+        "222",
+        "228",
+        "230",
+        "231",
+        "232",
+        "233"
+      ],
+      "patients": [
+        "100",
+        "101",
+        "108",
+        "109",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "118",
+        "119",
+        "121",
+        "122",
+        "124",
+        "200",
+        "205",
+        "208",
+        "210",
+        "212",
+        "213",
+        "215",
+        "219",
+        "222",
+        "228",
+        "230",
+        "231",
+        "232",
+        "233"
+      ],
+      "class_counts": {
+        "N": 57510,
+        "S": 1885,
+        "V": 4335,
+        "F": 783,
+        "Q": 4
+      },
+      "class_fractions": {
+        "N": 0.8913929661949563,
+        "S": 0.02921710556907482,
+        "V": 0.06719159291349566,
+        "F": 0.012136336159461848,
+        "Q": 6.199916301129935e-05
+      }
+    },
+    "validation": {
+      "partition": "validation",
+      "beat_count": 16075,
+      "record_count": 7,
+      "patient_count": 7,
+      "records": [
+        "106",
+        "117",
+        "123",
+        "203",
+        "209",
+        "214",
+        "234"
+      ],
+      "patients": [
+        "106",
+        "117",
+        "123",
+        "203",
+        "209",
+        "214",
+        "234"
+      ],
+      "class_counts": {
+        "N": 14404,
+        "S": 436,
+        "V": 1227,
+        "F": 2,
+        "Q": 6
+      },
+      "class_fractions": {
+        "N": 0.896049766718507,
+        "S": 0.02712286158631415,
+        "V": 0.07632970451010887,
+        "F": 0.0001244167962674961,
+        "Q": 0.00037325038880248835
+      }
+    },
+    "test": {
+      "partition": "test",
+      "beat_count": 20101,
+      "record_count": 9,
+      "patient_count": 8,
+      "records": [
+        "103",
+        "105",
+        "116",
+        "201",
+        "202",
+        "207",
+        "220",
+        "221",
+        "223"
+      ],
+      "patients": [
+        "103",
+        "105",
+        "116",
+        "207",
+        "220",
+        "221",
+        "223",
+        "known_patient_201_202"
+      ],
+      "class_counts": {
+        "N": 18173,
+        "S": 460,
+        "V": 1446,
+        "F": 17,
+        "Q": 5
+      },
+      "class_fractions": {
+        "N": 0.9040843739117457,
+        "S": 0.022884433610268144,
+        "V": 0.07193671956619074,
+        "F": 0.0008457290682055619,
+        "Q": 0.00024874384358987114
+      }
+    }
+  },
+  "excluded": {
+    "beat_count": 8758,
+    "records": [
+      "102",
+      "104",
+      "107",
+      "217"
+    ]
+  },
+  "leakage_checks": {
+    "train_vs_validation": {
+      "row_overlap_count": 0,
+      "record_overlap": [],
+      "patient_overlap": []
+    },
+    "train_vs_test": {
+      "row_overlap_count": 0,
+      "record_overlap": [],
+      "patient_overlap": []
+    },
+    "validation_vs_test": {
+      "row_overlap_count": 0,
+      "record_overlap": [],
+      "patient_overlap": []
+    }
+  },
+  "class_coverage": {
+    "train": {
+      "observed": [
+        "F",
+        "N",
+        "Q",
+        "S",
+        "V"
+      ],
+      "missing": []
+    },
+    "validation": {
+      "observed": [
+        "F",
+        "N",
+        "Q",
+        "S",
+        "V"
+      ],
+      "missing": []
+    },
+    "test": {
+      "observed": [
+        "F",
+        "N",
+        "Q",
+        "S",
+        "V"
+      ],
+      "missing": []
+    }
+  }
+}

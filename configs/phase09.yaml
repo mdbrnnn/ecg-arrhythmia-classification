@@ -1,0 +1,75 @@
+# Phase 9 — Wrap-up & Final Model Selection
+# Selection uses validation results only. The test split is evaluated once,
+# after the final candidate and epoch count have been frozen.
+
+project:
+  experiment: aami4_nonpaced
+
+input:
+  processed_dir: data/processed
+  split_root: data/splits
+  sequence_root: data/sequences
+
+output:
+  root: outputs/phase_09_final
+
+selection:
+  metric: macro_f1
+  prefer_guardrail_passing: true
+  candidates:
+    - phase: phase_07_cnn
+      family: cnn1d
+      selection_json: outputs/phase_07_cnn/{experiment}/develop/selection.json
+      metrics_csv: outputs/phase_07_cnn/{experiment}/develop/all_cnn_metrics.csv
+    - phase: phase_08_cnn_bilstm
+      family: cnn_bilstm
+      selection_json: outputs/phase_08_cnn_bilstm/{experiment}/develop/selection.json
+      metrics_csv: outputs/phase_08_cnn_bilstm/{experiment}/develop/all_sequence_metrics.csv
+
+training:
+  random_seed: 42
+  batch_size: 256
+  num_workers: 0
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  device: auto
+  amp: true
+  gradient_clip_norm: 1.0
+
+imbalance:
+  class_weight_power: 0.5
+  class_weight_maximum: 10.0
+  focal_gamma: 2.0
+  sampler_weight_power: 0.5
+
+augmentation:
+  minority_classes: [S, F]
+  probability: 0.80
+  amplitude_scale_min: 0.90
+  amplitude_scale_max: 1.10
+  maximum_shift_samples: 6
+  gaussian_noise_std_min: 0.005
+  gaussian_noise_std_max: 0.025
+  baseline_wander_amplitude_max: 0.04
+  baseline_wander_frequency_min: 0.20
+  baseline_wander_frequency_max: 0.80
+  sampling_rate: 360
+
+sequence:
+  length: 9
+  padding: edge
+
+models:
+  cnn1d:
+    channels: [32, 64, 128]
+    kernel_sizes: [7, 5, 3]
+    dropout: 0.35
+  cnn_bilstm:
+    cnn_channels: [32, 64, 128]
+    kernel_sizes: [7, 5, 3]
+    embedding_dim: 128
+    lstm_hidden_size: 96
+    lstm_layers: 2
+    bidirectional: true
+    dropout: 0.35
+    attention: true

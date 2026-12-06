@@ -1,0 +1,11 @@
+{
+  "experiment": "aami4_nonpaced",
+  "selected_phase": "phase_07_cnn",
+  "selected_family": "cnn1d",
+  "selected_strategy": "weighted_sampler",
+  "selected_best_epoch": 6,
+  "selection_metric": "macro_f1",
+  "selection_value": 0.5294488393448187,
+  "reason": "no finalist passed every guardrail; highest validation macro_f1",
+  "test_was_used_for_selection": false
+}
