@@ -4,6 +4,16 @@ An independent bachelor's research project investigating heartbeat classificatio
 
 The objective is to investigate the challenges of ECG beat classification, particularly minority-class recognition, rather than to develop a clinically validated diagnostic system.
 
+## Key Research Findings
+
+- **Model complexity does not guarantee better performance.** The compact 1D CNN achieved a validation Macro-F1 of 0.5294 with 113,252 parameters, outperforming the CNN–BiLSTM–Attention architecture, which achieved 0.4926 with 544,933 parameters.
+- **Class imbalance remains the primary challenge.** Despite evaluating SMOTE, weighted losses, oversampling, focal loss and ECG-specific augmentation, minority-class recognition remained limited.
+- **Model stabilization involves trade-offs.** The Phase 9.1 stabilization experiment reduced excessive false positives observed during Phase 9, although minority-class recall remained limited.
+- **Accuracy alone is misleading.** The final model achieved 94.34% accuracy but a Macro-F1 of 0.4750 and balanced accuracy of 43.83%.
+- **Classical baselines remain competitive.** The Random Forest baseline achieved a historical test Macro-F1 of 0.5047, demonstrating that deep learning does not necessarily outperform classical machine learning in this setting.
+
+The final CNN represents the selected stabilized deep-learning model, rather than the best-performing model across every historical experiment.
+
 ## Dataset and methodology
 
 The project uses the [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/) from PhysioNet, containing 48 ECG recordings sampled at 360 Hz. The preprocessing pipeline includes filtering, 256-sample heartbeat segmentation, normalization and AAMI label mapping. The main four-class experiment excludes paced records 102, 104, 107 and 217; a five-class setup is also included in the experimental code.
